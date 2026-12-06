@@ -1,4 +1,27 @@
+<div align="center">
+
+<img src="apps/desktop/public/icon.svg" alt="cd-ai" width="88">
+
 # cd-ai
+
+**Um agente de código que roda no seu computador, com modelos locais pelo Ollama.**
+
+Núcleo em Rust · Tauri e Next.js · pede aprovação antes de escrever ou rodar qualquer coisa · confere o próprio trabalho antes de dar a tarefa por feita
+
+[Rodando](#rodando) · [CLI](#cli) · [Especificação](SPEC.md) · [Decisões](docs/decisions/)
+
+**Português (Brasil)** · [English](README.en.md)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/cd-ai-approval-light.png">
+  <img src=".github/assets/cd-ai-approval-dark.png" alt="O cd-ai perguntando se aplica uma edição em src/soma.ts, com o diff e os botões Aprovar e Negar" width="100%">
+</picture>
+
+</div>
+
+<br>
 
 Coding agent local-first para desenvolvimento de software. Ele roda no seu próprio computador, usa modelos locais via Ollama e executa o ciclo completo de entendimento, planejamento, implementação, execução, validação e correção sem depender de uma API de IA externa.
 
@@ -7,6 +30,28 @@ App desktop em Tauri, com interface em Next.js e núcleo em Rust.
 Tokens não possuem custo financeiro para o cd-ai: a inferência acontece localmente no hardware do usuário. Os limites existentes são exclusivamente operacionais e de segurança, como memória disponível, tempo de execução, número de iterações e prevenção de loops.
 
 A especificação completa está em [SPEC.md](SPEC.md) e as decisões de arquitetura estão em [docs/decisions/](docs/decisions/).
+
+## Visão geral
+
+As capturas vêm do modo de demonstração da interface (`?demo`), que mostra sessões de exemplo.
+
+### 1. Cada passo à vista
+
+Cada leitura, busca, edição e comando aparece na hora, com a fase em que a tarefa está (explorar, implementar, validar, revisar) e quanto do contexto do modelo já foi usado.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/cd-ai-running-light.png">
+  <img src=".github/assets/cd-ai-running-dark.png" alt="Uma tarefa em andamento: dois arquivos explorados, um arquivo que não existe, duas edições com contagem de linhas e o cargo test rodando, com a barra de fases em Validar" width="100%">
+</picture>
+
+### 2. Pronto é validado
+
+Antes de dar a tarefa como validada, o agente roda lint, testes e o próprio resultado. Na captura, um teste que falhava foi corrigido no código, não afrouxado. As mudanças da tarefa podem ser revertidas num clique.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/cd-ai-done-light.png">
+  <img src=".github/assets/cd-ai-done-dark.png" alt="Uma tarefa concluída: um teste que falhava corrigido atualizando o texto de ajuda, depois lint, testes e execução passando, com o botão para reverter as mudanças da tarefa" width="100%">
+</picture>
 
 ## Pré-requisitos
 
