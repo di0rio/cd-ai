@@ -93,7 +93,7 @@ export function Composer({
   const blocked = !workspaceOpen
     ? "Abra um workspace para dar uma tarefa ao agente"
     : !running && model === ""
-      ? "Nenhum modelo disponível no Ollama"
+      ? "Nenhum modelo no Ollama. Baixe um com ollama pull <modelo>"
       : undefined;
 
   // Outside Tauri (demonstration) there is no Ollama answer, so the task's own flag is all there is.
