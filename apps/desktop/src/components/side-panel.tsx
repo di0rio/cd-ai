@@ -47,7 +47,9 @@ function ChangedFiles({ task }: { task: Task }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-pretty text-ink-faint">O diff linha a linha chega junto com o Tool Engine.</p>
+      <p className="mt-3 text-xs text-pretty text-ink-faint">
+        Por enquanto o painel mostra só quantas linhas mudaram em cada arquivo.
+      </p>
     </>
   );
 }

@@ -52,7 +52,7 @@ export function OllamaIndicator({ view }: { view: OllamaView }) {
   } else if (view.state === "ready" && !view.status.reachable) {
     dot = "bg-bad";
     label = "Ollama offline";
-    detail = view.status.error ?? undefined;
+    detail = [view.status.error, "Abra o Ollama ou rode ollama serve no terminal."].filter(Boolean).join(" ");
   } else if (view.state === "ready" && view.status.loaded.length > 0) {
     dot = "bg-ok";
     label = `${view.status.loaded[0].name} carregado`;
